@@ -1,0 +1,2629 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cover SPHB Islami Modern</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    
+    /* Islamic geometric pattern */
+    .islamic-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 35px, currentColor 35px, currentColor 36px),
+        repeating-linear-gradient(-45deg, transparent, transparent 35px, currentColor 35px, currentColor 36px);
+    }
+    
+    .star-pattern {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      opacity: 0.12;
+    }
+    
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+    
+    @keyframes float-delayed {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(-2deg); }
+    }
+    
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(1deg); }
+    }
+    
+    .float-icon-1 {
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    .float-icon-2 {
+      animation: float-delayed 4.5s ease-in-out infinite;
+    }
+    
+    .float-icon-3 {
+      animation: float-slow 4.2s ease-in-out infinite;
+    }
+    
+    /* Glow effect */
+    .glow-effect {
+      box-shadow: 0 0 40px rgba(8, 145, 178, 0.3), 0 0 80px rgba(22, 163, 74, 0.2);
+    }
+    
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #0891b2 0%, #16a34a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Button hover */
+    .cta-btn {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .cta-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(8, 145, 178, 0.4);
+    }
+    
+    /* Card hover effect */
+    .icon-card {
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    
+    .icon-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Page transition animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+        transform: scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+    }
+    
+    @keyframes popUpBounce {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(50px);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.05) translateY(-10px);
+      }
+      70% {
+        transform: scale(0.95) translateY(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    
+    @keyframes popUpSlide {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(100px);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.02) translateY(-5px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    
+    @keyframes popUpZoom {
+      0% {
+        opacity: 0;
+        transform: scale(0);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    .page-enter {
+      animation: popUpBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    }
+    
+    .page-exit {
+      animation: fadeOut 0.3s ease-in forwards;
+    }
+    
+    .popup-bounce {
+      animation: popUpBounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    }
+    
+    .popup-slide {
+      animation: popUpSlide 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    
+    .popup-zoom {
+      animation: popUpZoom 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    }
+    
+    /* Loading spinner */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    
+    /* Shake animation for error */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+    
+    /* Pop up animation for logout confirmation */
+    @keyframes popUp {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    
+    @keyframes popDown {
+      0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+      }
+    }
+    
+    .popup-enter {
+      animation: popUp 0.3s ease-out forwards;
+    }
+    
+    .popup-exit {
+      animation: popDown 0.2s ease-in forwards;
+    }
+    
+    /* Backdrop fade */
+    @keyframes backdropFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes backdropFadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    
+    .backdrop-enter {
+      animation: backdropFadeIn 0.3s ease-out forwards;
+    }
+    
+    .backdrop-exit {
+      animation: backdropFadeOut 0.2s ease-in forwards;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="w-full h-full">
+  <div id="app-root" class="w-full h-full">
+   <header class="sr-only">
+    <h1>Cover Sistem Penilaian Hasil Belajar</h1>
+   </header><!-- Cover Page -->
+   <div id="cover-page" class="w-full h-full relative flex items-center justify-center p-6"><!-- Background gradient -->
+    <div id="cover-bg-gradient" class="absolute inset-0"></div><!-- Islamic patterns -->
+    <div id="cover-pattern-overlay" class="islamic-pattern"></div><!-- Decorative stars -->
+    <svg class="star-pattern" style="top: 10%; left: 8%;" viewbox="0 0 100 100"><path id="cover-star-1" d="M50,10 L60,40 L90,40 L65,60 L75,90 L50,70 L25,90 L35,60 L10,40 L40,40 Z" fill="currentColor" opacity="0.15" />
+    </svg>
+    <svg class="star-pattern" style="bottom: 15%; right: 10%;" viewbox="0 0 100 100"><path id="cover-star-2" d="M50,10 L60,40 L90,40 L65,60 L75,90 L50,70 L25,90 L35,60 L10,40 L40,40 Z" fill="currentColor" opacity="0.12" />
+    </svg>
+    <svg class="star-pattern" style="top: 50%; right: 5%; width: 80px; height: 80px;" viewbox="0 0 100 100"><path id="cover-star-3" d="M50,10 L60,40 L90,40 L65,60 L75,90 L50,70 L25,90 L35,60 L10,40 L40,40 Z" fill="currentColor" opacity="0.1" />
+    </svg>
+    <section class="relative z-10 w-full max-w-6xl"><!-- Logo section -->
+     <div class="flex justify-center mb-8">
+      <div id="cover-logo-container" class="relative popup-zoom">
+       <div id="cover-logo-glow" class="absolute inset-0 rounded-full blur-2xl opacity-40"></div>
+       <div id="cover-logo-circle" class="relative w-32 h-32 rounded-full flex items-center justify-center border-4 glow-effect">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 100 100" class="w-20 h-20"><g id="cover-logo-group">
+          <path id="cover-logo-book-left" d="M30 25 L48 20 L48 75 L30 80 Z" fill="none" stroke-width="3" stroke-linejoin="round" />
+          <path id="cover-logo-book-right" d="M52 20 L70 25 L70 80 L52 75 Z" fill="none" stroke-width="3" stroke-linejoin="round" />
+          <line id="cover-logo-binding" x1="50" y1="20" x2="50" y2="75" stroke-width="3.5" stroke-linecap="round" />
+          <path id="cover-logo-crescent" d="M45 15 A8 8 0 1 1 55 15" fill="none" stroke-width="2.5" stroke-linecap="round" />
+          <circle id="cover-logo-star" cx="50" cy="10" r="2.5" />
+          <line id="cover-logo-line-1" x1="35" y1="35" x2="43" y2="35" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+          <line id="cover-logo-line-2" x1="35" y1="42" x2="43" y2="42" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+          <line id="cover-logo-line-3" x1="57" y1="35" x2="65" y2="35" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+          <line id="cover-logo-line-4" x1="57" y1="42" x2="65" y2="42" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+         </g>
+        </svg>
+       </div>
+      </div>
+     </div><!-- Title section -->
+     <div class="text-center mb-12 popup-slide">
+      <p id="cover-school-name" class="text-sm md:text-base font-bold tracking-widest uppercase mb-3 opacity-90">SMPS IT IMAM SYAFI'I BATAM</p>
+      <h2 id="cover-main-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 leading-tight">Sistem Penilaian Hasil Belajar (SPHB)</h2>
+      <p id="cover-subtitle" class="text-lg md:text-xl font-semibold opacity-95">Platform Digital Terpadu untuk Monitoring dan Evaluasi Pembelajaran</p>
+     </div><!-- Icons section -->
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 max-w-5xl mx-auto"><!-- Icon 1: Pembelajaran -->
+      <article class="icon-card float-icon-1 rounded-3xl p-6 border-2 popup-bounce" style="animation-delay: 0.1s;" tabindex="0">
+       <div class="flex flex-col items-center text-center gap-4">
+        <div id="cover-icon-bg-1" class="w-20 h-20 rounded-2xl flex items-center justify-center">
+         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 80 80" class="w-12 h-12"><g id="cover-icon-learning-group">
+           <path id="cover-icon-learning-book" d="M20 25 L40 20 L60 25 L60 60 L40 55 L20 60 Z" fill="none" stroke-width="3" stroke-linejoin="round" />
+           <line id="cover-icon-learning-spine" x1="40" y1="20" x2="40" y2="55" stroke-width="3" stroke-linecap="round" />
+           <line id="cover-icon-learning-line-1" x1="26" y1="32" x2="34" y2="32" stroke-width="2" stroke-linecap="round" />
+           <line id="cover-icon-learning-line-2" x1="26" y1="38" x2="34" y2="38" stroke-width="2" stroke-linecap="round" />
+           <line id="cover-icon-learning-line-3" x1="26" y1="44" x2="32" y2="44" stroke-width="2" stroke-linecap="round" />
+          </g>
+         </svg>
+        </div>
+        <div>
+         <h3 id="cover-icon-title-1" class="text-xl font-bold mb-2">Pembelajaran</h3>
+         <p id="cover-icon-desc-1" class="text-sm opacity-80">Materi dan aktivitas belajar terstruktur</p>
+        </div>
+       </div>
+      </article><!-- Icon 2: Penilaian -->
+      <article class="icon-card float-icon-2 rounded-3xl p-6 border-2 popup-bounce" style="animation-delay: 0.2s;" tabindex="0">
+       <div class="flex flex-col items-center text-center gap-4">
+        <div id="cover-icon-bg-2" class="w-20 h-20 rounded-2xl flex items-center justify-center">
+         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 80 80" class="w-12 h-12"><g id="cover-icon-assessment-group">
+           <rect id="cover-icon-assessment-paper" x="20" y="15" width="40" height="50" rx="4" fill="none" stroke-width="3" />
+           <path id="cover-icon-assessment-check" d="M28 30 L34 36 L48 22" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+           <line id="cover-icon-assessment-line-1" x1="28" y1="45" x2="52" y2="45" stroke-width="2.5" stroke-linecap="round" />
+           <line id="cover-icon-assessment-line-2" x1="28" y1="52" x2="45" y2="52" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+         </svg>
+        </div>
+        <div>
+         <h3 id="cover-icon-title-2" class="text-xl font-bold mb-2">Penilaian</h3>
+         <p id="cover-icon-desc-2" class="text-sm opacity-80">Input nilai dan rapor yang akurat</p>
+        </div>
+       </div>
+      </article><!-- Icon 3: Dashboard -->
+      <article class="icon-card float-icon-3 rounded-3xl p-6 border-2 popup-bounce" style="animation-delay: 0.3s;" tabindex="0">
+       <div class="flex flex-col items-center text-center gap-4">
+        <div id="cover-icon-bg-3" class="w-20 h-20 rounded-2xl flex items-center justify-center">
+         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 80 80" class="w-12 h-12"><g id="cover-icon-dashboard-group">
+           <rect id="cover-icon-dashboard-frame" x="15" y="20" width="50" height="40" rx="4" fill="none" stroke-width="3" />
+           <line id="cover-icon-dashboard-bar-1" x1="25" y1="50" x2="25" y2="40" stroke-width="4" stroke-linecap="round" />
+           <line id="cover-icon-dashboard-bar-2" x1="35" y1="50" x2="35" y2="32" stroke-width="4" stroke-linecap="round" />
+           <line id="cover-icon-dashboard-bar-3" x1="45" y1="50" x2="45" y2="36" stroke-width="4" stroke-linecap="round" />
+           <line id="cover-icon-dashboard-bar-4" x1="55" y1="50" x2="55" y2="28" stroke-width="4" stroke-linecap="round" />
+          </g>
+         </svg>
+        </div>
+        <div>
+         <h3 id="cover-icon-title-3" class="text-xl font-bold mb-2">Dashboard</h3>
+         <p id="cover-icon-desc-3" class="text-sm opacity-80">Visualisasi data realtime lengkap</p>
+        </div>
+       </div>
+      </article>
+     </div><!-- CTA Button -->
+     <div class="flex justify-center popup-bounce" style="animation-delay: 0.4s;"><button id="cover-cta-button" type="button" class="cta-btn relative px-12 py-4 rounded-full text-white text-lg font-bold shadow-2xl"> <span id="cover-cta-label" class="relative z-10">Mulai Sekarang</span> </button>
+     </div>
+    </section>
+   </div><!-- Login Page -->
+   <div id="login-page" class="w-full h-full relative flex items-center justify-center p-6 hidden"><!-- Background gradient -->
+    <div id="login-bg-gradient" class="absolute inset-0"></div><!-- Islamic patterns -->
+    <div id="login-pattern-overlay" class="islamic-pattern"></div>
+    <section class="relative z-10 w-full max-w-md">
+     <div id="login-card" class="rounded-3xl shadow-2xl p-8 backdrop-blur-xl border-2 popup-bounce"><!-- Logo -->
+      <div class="flex justify-center mb-6">
+       <div id="login-logo-container" class="relative popup-zoom">
+        <div id="login-logo-glow" class="absolute inset-0 rounded-full blur-2xl opacity-40"></div>
+        <div id="login-logo-circle" class="relative w-24 h-24 rounded-full flex items-center justify-center border-4 glow-effect">
+         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 100 100" class="w-16 h-16"><g id="login-logo-group">
+           <path id="login-logo-book-left" d="M30 25 L48 20 L48 75 L30 80 Z" fill="none" stroke-width="3" stroke-linejoin="round" />
+           <path id="login-logo-book-right" d="M52 20 L70 25 L70 80 L52 75 Z" fill="none" stroke-width="3" stroke-linejoin="round" />
+           <line id="login-logo-binding" x1="50" y1="20" x2="50" y2="75" stroke-width="3.5" stroke-linecap="round" />
+           <path id="login-logo-crescent" d="M45 15 A8 8 0 1 1 55 15" fill="none" stroke-width="2.5" stroke-linecap="round" />
+           <circle id="login-logo-star" cx="50" cy="10" r="2.5" />
+          </g>
+         </svg>
+        </div>
+       </div>
+      </div><!-- Title -->
+      <div class="text-center mb-8">
+       <h2 id="login-title" class="text-3xl font-bold mb-2">Login SPHB</h2>
+       <p id="login-subtitle" class="text-sm opacity-80">SMPS IT IMAM SYAFI'I BATAM</p>
+      </div><!-- Login Form -->
+      <form id="login-form" class="space-y-5"><!-- Username field with autocomplete -->
+       <div class="relative"><label for="username-input" id="username-label" class="block text-sm font-semibold mb-2">Nama Pengguna</label> <input type="text" id="username-input" autocomplete="off" placeholder="Ketik nama Anda..." class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none focus:ring-2 transition-all"> <!-- Autocomplete dropdown -->
+        <div id="autocomplete-dropdown" class="absolute w-full mt-1 rounded-xl shadow-lg border-2 max-h-60 overflow-y-auto hidden z-20"></div>
+       </div><!-- Password field -->
+       <div><label for="password-input" id="password-label" class="block text-sm font-semibold mb-2">Kata Sandi</label>
+        <div class="relative"><input type="password" id="password-input" placeholder="Masukkan kata sandi..." class="w-full px-4 py-3 pr-12 rounded-xl border-2 focus:outline-none focus:ring-2 transition-all"> <button type="button" id="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-lg hover:bg-opacity-10 transition-all" aria-label="Toggle password visibility">
+          <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /> <circle cx="12" cy="12" r="3" />
+          </svg>
+          <svg id="eye-off-icon" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 hidden"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /> <line x1="1" y1="1" x2="23" y2="23" />
+          </svg></button>
+        </div>
+       </div><!-- Error message -->
+       <div id="error-message" class="hidden text-sm font-medium p-3 rounded-xl"></div><!-- Login button --> <button type="submit" id="login-button" class="w-full py-3 rounded-xl text-white font-bold text-lg shadow-lg transition-all hover:shadow-xl"> <span id="login-button-text">Masuk</span> </button>
+      </form>
+     </div>
+    </section>
+   </div><!-- Dashboard Page -->
+   <div id="dashboard-page" class="w-full h-full hidden"><!-- Header -->
+    <header id="dashboard-header" class="w-full border-b-2 shadow-md">
+     <div class="flex items-center justify-between px-6 py-4"><!-- Logo and Title -->
+      <div class="flex items-center gap-4">
+       <div id="dash-logo-container" class="relative">
+        <div id="dash-logo-circle" class="w-12 h-12 rounded-full flex items-center justify-center border-2">
+         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 100 100" class="w-8 h-8"><g id="dash-logo-group">
+           <path id="dash-logo-book-left" d="M30 25 L48 20 L48 75 L30 80 Z" fill="none" stroke-width="3" stroke-linejoin="round" />
+           <path id="dash-logo-book-right" d="M52 20 L70 25 L70 80 L52 75 Z" fill="none" stroke-width="3" stroke-linejoin="round" />
+           <line id="dash-logo-binding" x1="50" y1="20" x2="50" y2="75" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+         </svg>
+        </div>
+       </div>
+       <div>
+        <h1 id="dash-title" class="text-xl font-bold">SPHB Dashboard</h1>
+        <p id="dash-school" class="text-xs opacity-75">SMPS IT IMAM SYAFI'I BATAM</p>
+       </div>
+      </div><!-- Date Time and Logout -->
+      <div class="flex items-center gap-6">
+       <div class="text-right">
+        <p id="current-date" class="text-sm font-semibold"></p>
+        <p id="current-time" class="text-xs opacity-75"></p>
+       </div><button id="logout-button" type="button" class="px-4 py-2 rounded-lg font-semibold text-sm transition-all hover:shadow-lg"> Keluar </button>
+      </div>
+     </div>
+    </header>
+    <div class="flex h-[calc(100%-73px)]"><!-- Sidebar -->
+     <aside id="dashboard-sidebar" class="w-64 border-r-2 overflow-y-auto">
+      <nav class="p-4">
+       <ul class="space-y-2">
+        <li><button type="button" class="sidebar-menu-item w-full text-left px-4 py-3 rounded-lg font-semibold transition-all hover:shadow-md" data-menu="dashboard"> <span class="flex items-center gap-3">
+           <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="3" y="3" width="7" height="7" /> <rect x="14" y="3" width="7" height="7" /> <rect x="14" y="14" width="7" height="7" /> <rect x="3" y="14" width="7" height="7" />
+           </svg> Dashboard </span> </button></li>
+        <li><button type="button" class="sidebar-menu-item w-full text-left px-4 py-3 rounded-lg font-semibold transition-all hover:shadow-md" data-menu="jadwal-piket"> <span class="flex items-center gap-3">
+           <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /> <line x1="16" y1="2" x2="16" y2="6" /> <line x1="8" y1="2" x2="8" y2="6" /> <line x1="3" y1="10" x2="21" y2="10" />
+           </svg> Jadwal Piket </span> </button></li>
+        <li><button type="button" class="sidebar-menu-item w-full text-left px-4 py-3 rounded-lg font-semibold transition-all hover:shadow-md" data-menu="jadwal-mengajar"> <span class="flex items-center gap-3">
+           <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /> <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+           </svg> Jadwal Mengajar </span> </button></li>
+        <li><button type="button" class="sidebar-menu-item w-full text-left px-4 py-3 rounded-lg font-semibold transition-all hover:shadow-md" data-menu="jurnal-piket"> <span class="flex items-center gap-3">
+           <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14 2 14 8 20 8"></polyline> <line x1="16" y1="13" x2="8" y2="13" /> <line x1="16" y1="17" x2="8" y2="17" />
+           </svg> Jurnal Piket </span> </button></li>
+        <li><button type="button" class="sidebar-menu-item w-full text-left px-4 py-3 rounded-lg font-semibold transition-all hover:shadow-md" data-menu="jurnal-mengajar"> <span class="flex items-center gap-3">
+           <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /> <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+           </svg> Jurnal Mengajar </span> </button></li>
+        <li><button type="button" class="sidebar-menu-item w-full text-left px-4 py-3 rounded-lg font-semibold transition-all hover:shadow-md" data-menu="akun"> <span class="flex items-center gap-3">
+           <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" />
+           </svg> Akun </span> </button></li>
+        <li><button type="button" class="sidebar-menu-item w-full text-left px-4 py-3 rounded-lg font-semibold transition-all hover:shadow-md" data-menu="informasi"> <span class="flex items-center gap-3">
+           <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><circle cx="12" cy="12" r="10" /> <line x1="12" y1="16" x2="12" y2="12" /> <line x1="12" y1="8" x2="12.01" y2="8" />
+           </svg> Informasi </span> </button></li>
+        <li><button type="button" class="sidebar-menu-item w-full text-left px-4 py-3 rounded-lg font-semibold transition-all hover:shadow-md" data-menu="pengaturan"> <span class="flex items-center gap-3">
+           <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><circle cx="12" cy="12" r="3" /> <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+           </svg> Pengaturan </span> </button></li>
+       </ul>
+      </nav>
+     </aside><!-- Main Content Area -->
+     <main id="dashboard-content" class="flex-1 overflow-y-auto p-6">
+      <div id="content-area">
+       <h2 id="content-title" class="text-3xl font-bold mb-6">Selamat Datang</h2>
+       <div id="content-body" class="space-y-4">
+        <p class="text-lg">Silakan pilih menu di sidebar untuk memulai.</p>
+       </div>
+      </div>
+     </main>
+    </div><!-- Footer -->
+    <footer id="dashboard-footer" class="w-full border-t-2 py-3 px-6 text-center text-sm">
+     <p id="footer-text">© 2024 SMPS IT IMAM SYAFI'I BATAM - Sistem Penilaian Hasil Belajar</p>
+    </footer>
+   </div><!-- Logout Confirmation Modal -->
+   <div id="logout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="logout-backdrop" class="absolute inset-0 bg-black bg-opacity-50"></div>
+    <div id="logout-modal-content" class="relative bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 border-2">
+     <div class="flex flex-col items-center text-center">
+      <div class="w-20 h-20 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center mb-6">
+       <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7"></polyline> <line x1="21" y1="12" x2="9" y2="12" />
+       </svg>
+      </div>
+      <h3 id="logout-modal-title" class="text-2xl font-bold mb-3">Konfirmasi Keluar</h3>
+      <p id="logout-modal-text" class="text-gray-600 mb-8">Apakah Anda yakin ingin keluar dari sistem?</p>
+      <div class="flex gap-4 w-full"><button id="cancel-logout-btn" type="button" class="flex-1 px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-xl transition-all"> Batal </button> <button id="confirm-logout-btn" type="button" class="flex-1 px-6 py-3 bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-bold rounded-xl transition-all shadow-lg"> Ya, Keluar </button>
+      </div>
+     </div>
+    </div>
+   </div>
+   <footer class="sr-only">
+    <p>Cover SPHB - Sistem Penilaian Hasil Belajar</p>
+   </footer>
+  </div>
+  <script>
+    // Global variables
+    let allJadwalData = [];
+    let currentUser = null;
+    let timeInterval = null;
+    let isDataSdkReady = false;
+    
+    // User database - dynamically populated from Data SDK
+    let users = [
+      { name: "Admin", password: "jr", role: "admin" }
+    ];
+    
+    const defaultConfig = {
+      background_color: "#e0f5ff",
+      surface_color: "#ffffff",
+      text_color: "#064e3b",
+      primary_action_color: "#0891b2",
+      secondary_action_color: "#16a34a",
+      
+      font_family: "Inter",
+      font_size: 16,
+      
+      main_title: "Sistem Penilaian Hasil Belajar (SPHB)",
+      school_name: "SMPS IT IMAM SYAFI'I BATAM",
+      subtitle: "Platform Digital Terpadu untuk Monitoring dan Evaluasi Pembelajaran",
+      cta_label: "Mulai Sekarang"
+    };
+
+    // Initialize Data SDK
+    async function initDataSdk() {
+      if (!window.dataSdk) {
+        console.error("Data SDK not available");
+        return;
+      }
+      
+      const dataHandler = {
+        onDataChanged(data) {
+          allJadwalData = data || [];
+          
+          // Update users array with data from Data SDK
+          users = [
+            { name: "Admin", password: "admin123", role: "admin" }
+          ];
+          
+          // Add all teachers from jadwal data
+          allJadwalData.forEach(jadwal => {
+            users.push({
+              name: jadwal.username,
+              password: jadwal.password,
+              role: jadwal.role || "teacher"
+            });
+          });
+          
+          // Update current user's jadwal if logged in
+          if (currentUser) {
+            const userJadwal = allJadwalData.find(j => j.username === currentUser.name);
+            if (userJadwal) {
+              currentUser.jadwalMengajar = {
+                namaGuru: userJadwal.username,
+                kataSandi: userJadwal.password,
+                jumlahKelas: userJadwal.jumlah_kelas,
+                kelasData: JSON.parse(userJadwal.kelas_data || '[]')
+              };
+            } else {
+              currentUser.jadwalMengajar = null;
+            }
+            
+            // Refresh akun page if currently viewing it
+            const contentTitle = document.getElementById("content-title");
+            if (contentTitle && contentTitle.textContent === "Akun") {
+              renderAkunPage();
+            }
+          }
+          
+          // Refresh jadwal mengajar page if currently viewing it
+          const contentTitle = document.getElementById("content-title");
+          if (contentTitle && contentTitle.textContent === "Jadwal Mengajar") {
+            renderJadwalCards();
+          }
+        }
+      };
+      
+      const result = await window.dataSdk.init(dataHandler);
+      if (result.isOk) {
+        isDataSdkReady = true;
+      } else {
+        console.error("Failed to initialize Data SDK:", result.error);
+      }
+    }
+
+    function applyCoverStyles(config) {
+      const cfg = Object.assign({}, defaultConfig, config || {});
+      const baseSize = cfg.font_size;
+      const customFont = cfg.font_family;
+      const fontStack = `${customFont}, system-ui, -apple-system, sans-serif`;
+      
+      const bgColor = cfg.background_color;
+      const surfaceColor = cfg.surface_color;
+      const textColor = cfg.text_color;
+      const primaryColor = cfg.primary_action_color;
+      const secondaryColor = cfg.secondary_action_color;
+      
+      // Cover page background
+      const coverBgGradient = document.getElementById("cover-bg-gradient");
+      if (coverBgGradient) {
+        coverBgGradient.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${surfaceColor} 50%, ${primaryColor}15 100%)`;
+      }
+      
+      const coverPatternOverlay = document.getElementById("cover-pattern-overlay");
+      if (coverPatternOverlay) {
+        coverPatternOverlay.style.color = primaryColor;
+      }
+      
+      // Cover stars
+      const coverStar1 = document.getElementById("cover-star-1");
+      const coverStar2 = document.getElementById("cover-star-2");
+      const coverStar3 = document.getElementById("cover-star-3");
+      if (coverStar1) coverStar1.style.color = primaryColor;
+      if (coverStar2) coverStar2.style.color = secondaryColor;
+      if (coverStar3) coverStar3.style.color = primaryColor;
+      
+      // Cover logo
+      const coverLogoGlow = document.getElementById("cover-logo-glow");
+      if (coverLogoGlow) {
+        coverLogoGlow.style.background = `radial-gradient(circle, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+      }
+      
+      const coverLogoCircle = document.getElementById("cover-logo-circle");
+      if (coverLogoCircle) {
+        coverLogoCircle.style.background = `linear-gradient(135deg, ${surfaceColor} 0%, ${bgColor} 100%)`;
+        coverLogoCircle.style.borderColor = primaryColor;
+      }
+      
+      // Cover logo SVG
+      const coverLogoBookLeft = document.getElementById("cover-logo-book-left");
+      const coverLogoBookRight = document.getElementById("cover-logo-book-right");
+      const coverLogoBinding = document.getElementById("cover-logo-binding");
+      const coverLogoCrescent = document.getElementById("cover-logo-crescent");
+      const coverLogoStar = document.getElementById("cover-logo-star");
+      const coverLogoLines = [
+        document.getElementById("cover-logo-line-1"),
+        document.getElementById("cover-logo-line-2"),
+        document.getElementById("cover-logo-line-3"),
+        document.getElementById("cover-logo-line-4")
+      ];
+      
+      if (coverLogoBookLeft) coverLogoBookLeft.setAttribute("stroke", primaryColor);
+      if (coverLogoBookRight) coverLogoBookRight.setAttribute("stroke", primaryColor);
+      if (coverLogoBinding) coverLogoBinding.setAttribute("stroke", textColor);
+      if (coverLogoCrescent) coverLogoCrescent.setAttribute("stroke", secondaryColor);
+      if (coverLogoStar) coverLogoStar.setAttribute("fill", secondaryColor);
+      coverLogoLines.forEach(line => {
+        if (line) line.setAttribute("stroke", textColor);
+      });
+      
+      // Cover text
+      const coverSchoolName = document.getElementById("cover-school-name");
+      const coverMainTitle = document.getElementById("cover-main-title");
+      const coverSubtitle = document.getElementById("cover-subtitle");
+      
+      if (coverSchoolName) {
+        coverSchoolName.textContent = cfg.school_name;
+        coverSchoolName.style.color = secondaryColor;
+        coverSchoolName.style.fontFamily = fontStack;
+        coverSchoolName.style.fontSize = `${baseSize * 0.875}px`;
+      }
+      
+      if (coverMainTitle) {
+        coverMainTitle.textContent = cfg.main_title;
+        coverMainTitle.style.color = textColor;
+        coverMainTitle.style.fontFamily = fontStack;
+        coverMainTitle.style.fontSize = `${baseSize * 2.5}px`;
+      }
+      
+      if (coverSubtitle) {
+        coverSubtitle.textContent = cfg.subtitle;
+        coverSubtitle.style.color = secondaryColor;
+        coverSubtitle.style.fontFamily = fontStack;
+        coverSubtitle.style.fontSize = `${baseSize * 1.125}px`;
+      }
+      
+      // Cover icon cards
+      const coverIconCards = document.querySelectorAll("#cover-page .icon-card");
+      coverIconCards.forEach(card => {
+        card.style.background = `${surfaceColor}dd`;
+        card.style.borderColor = `${primaryColor}30`;
+      });
+      
+      // Cover icon backgrounds
+      const coverIconBg1 = document.getElementById("cover-icon-bg-1");
+      const coverIconBg2 = document.getElementById("cover-icon-bg-2");
+      const coverIconBg3 = document.getElementById("cover-icon-bg-3");
+      
+      if (coverIconBg1) coverIconBg1.style.background = `linear-gradient(135deg, ${primaryColor}20, ${primaryColor}10)`;
+      if (coverIconBg2) coverIconBg2.style.background = `linear-gradient(135deg, ${secondaryColor}20, ${secondaryColor}10)`;
+      if (coverIconBg3) coverIconBg3.style.background = `linear-gradient(135deg, ${primaryColor}15, ${secondaryColor}15)`;
+      
+      // Cover icon SVG strokes
+      const coverIconLearningGroup = document.querySelectorAll("#cover-icon-learning-group path, #cover-icon-learning-group line");
+      coverIconLearningGroup.forEach(el => el.setAttribute("stroke", primaryColor));
+      
+      const coverIconAssessmentGroup = document.querySelectorAll("#cover-icon-assessment-group rect, #cover-icon-assessment-group line");
+      coverIconAssessmentGroup.forEach(el => el.setAttribute("stroke", primaryColor));
+      const coverIconAssessmentCheck = document.getElementById("cover-icon-assessment-check");
+      if (coverIconAssessmentCheck) coverIconAssessmentCheck.setAttribute("stroke", secondaryColor);
+      
+      const coverIconDashboardGroup = document.querySelectorAll("#cover-icon-dashboard-group rect");
+      coverIconDashboardGroup.forEach(el => el.setAttribute("stroke", primaryColor));
+      const coverIconDashboardBars = document.querySelectorAll("#cover-icon-dashboard-group line");
+      coverIconDashboardBars.forEach(el => el.setAttribute("stroke", secondaryColor));
+      
+      // Cover icon titles and descriptions
+      const coverIconTitles = [
+        document.getElementById("cover-icon-title-1"),
+        document.getElementById("cover-icon-title-2"),
+        document.getElementById("cover-icon-title-3")
+      ];
+      const coverIconDescs = [
+        document.getElementById("cover-icon-desc-1"),
+        document.getElementById("cover-icon-desc-2"),
+        document.getElementById("cover-icon-desc-3")
+      ];
+      
+      coverIconTitles.forEach(title => {
+        if (title) {
+          title.style.color = textColor;
+          title.style.fontFamily = fontStack;
+          title.style.fontSize = `${baseSize * 1.125}px`;
+        }
+      });
+      
+      coverIconDescs.forEach(desc => {
+        if (desc) {
+          desc.style.color = textColor;
+          desc.style.fontFamily = fontStack;
+          desc.style.fontSize = `${baseSize * 0.875}px`;
+        }
+      });
+      
+      // Cover CTA Button
+      const coverCtaButton = document.getElementById("cover-cta-button");
+      const coverCtaLabel = document.getElementById("cover-cta-label");
+      
+      if (coverCtaButton) {
+        coverCtaButton.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+      }
+      
+      if (coverCtaLabel) {
+        coverCtaLabel.textContent = cfg.cta_label;
+        coverCtaLabel.style.fontFamily = fontStack;
+        coverCtaLabel.style.fontSize = `${baseSize * 1.125}px`;
+      }
+    }
+    
+    function applyLoginStyles(config) {
+      const cfg = Object.assign({}, defaultConfig, config || {});
+      const baseSize = cfg.font_size;
+      const customFont = cfg.font_family;
+      const fontStack = `${customFont}, system-ui, -apple-system, sans-serif`;
+      
+      const bgColor = cfg.background_color;
+      const surfaceColor = cfg.surface_color;
+      const textColor = cfg.text_color;
+      const primaryColor = cfg.primary_action_color;
+      const secondaryColor = cfg.secondary_action_color;
+      
+      // Login page background
+      const loginBgGradient = document.getElementById("login-bg-gradient");
+      if (loginBgGradient) {
+        loginBgGradient.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${surfaceColor} 50%, ${primaryColor}15 100%)`;
+      }
+      
+      const loginPatternOverlay = document.getElementById("login-pattern-overlay");
+      if (loginPatternOverlay) {
+        loginPatternOverlay.style.color = primaryColor;
+      }
+      
+      // Login card
+      const loginCard = document.getElementById("login-card");
+      if (loginCard) {
+        loginCard.style.background = `${surfaceColor}dd`;
+        loginCard.style.borderColor = `${primaryColor}30`;
+      }
+      
+      // Login logo
+      const loginLogoGlow = document.getElementById("login-logo-glow");
+      if (loginLogoGlow) {
+        loginLogoGlow.style.background = `radial-gradient(circle, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+      }
+      
+      const loginLogoCircle = document.getElementById("login-logo-circle");
+      if (loginLogoCircle) {
+        loginLogoCircle.style.background = `linear-gradient(135deg, ${surfaceColor} 0%, ${bgColor} 100%)`;
+        loginLogoCircle.style.borderColor = primaryColor;
+      }
+      
+      // Login logo SVG
+      const loginLogoBookLeft = document.getElementById("login-logo-book-left");
+      const loginLogoBookRight = document.getElementById("login-logo-book-right");
+      const loginLogoBinding = document.getElementById("login-logo-binding");
+      const loginLogoCrescent = document.getElementById("login-logo-crescent");
+      const loginLogoStar = document.getElementById("login-logo-star");
+      
+      if (loginLogoBookLeft) loginLogoBookLeft.setAttribute("stroke", primaryColor);
+      if (loginLogoBookRight) loginLogoBookRight.setAttribute("stroke", primaryColor);
+      if (loginLogoBinding) loginLogoBinding.setAttribute("stroke", textColor);
+      if (loginLogoCrescent) loginLogoCrescent.setAttribute("stroke", secondaryColor);
+      if (loginLogoStar) loginLogoStar.setAttribute("fill", secondaryColor);
+      
+      // Login text
+      const loginTitle = document.getElementById("login-title");
+      const loginSubtitle = document.getElementById("login-subtitle");
+      const usernameLabel = document.getElementById("username-label");
+      const passwordLabel = document.getElementById("password-label");
+      
+      if (loginTitle) {
+        loginTitle.style.color = textColor;
+        loginTitle.style.fontFamily = fontStack;
+        loginTitle.style.fontSize = `${baseSize * 1.875}px`;
+      }
+      
+      if (loginSubtitle) {
+        loginSubtitle.style.color = secondaryColor;
+        loginSubtitle.style.fontFamily = fontStack;
+        loginSubtitle.style.fontSize = `${baseSize * 0.875}px`;
+      }
+      
+      if (usernameLabel) {
+        usernameLabel.style.color = textColor;
+        usernameLabel.style.fontFamily = fontStack;
+        usernameLabel.style.fontSize = `${baseSize * 0.875}px`;
+      }
+      
+      if (passwordLabel) {
+        passwordLabel.style.color = textColor;
+        passwordLabel.style.fontFamily = fontStack;
+        passwordLabel.style.fontSize = `${baseSize * 0.875}px`;
+      }
+      
+      // Input fields
+      const usernameInput = document.getElementById("username-input");
+      const passwordInput = document.getElementById("password-input");
+      
+      [usernameInput, passwordInput].forEach(input => {
+        if (input) {
+          input.style.background = surfaceColor;
+          input.style.borderColor = `${primaryColor}40`;
+          input.style.color = textColor;
+          input.style.fontFamily = fontStack;
+          input.style.fontSize = `${baseSize}px`;
+        }
+      });
+      
+      // Autocomplete dropdown
+      const autocompleteDropdown = document.getElementById("autocomplete-dropdown");
+      if (autocompleteDropdown) {
+        autocompleteDropdown.style.background = surfaceColor;
+        autocompleteDropdown.style.borderColor = `${primaryColor}40`;
+        autocompleteDropdown.style.color = textColor;
+      }
+      
+      // Error message
+      const errorMessage = document.getElementById("error-message");
+      if (errorMessage) {
+        errorMessage.style.background = `${secondaryColor}15`;
+        errorMessage.style.color = secondaryColor;
+        errorMessage.style.borderColor = secondaryColor;
+        errorMessage.style.fontFamily = fontStack;
+        errorMessage.style.fontSize = `${baseSize * 0.875}px`;
+      }
+      
+      // Login button
+      const loginButton = document.getElementById("login-button");
+      if (loginButton) {
+        loginButton.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+        loginButton.style.fontFamily = fontStack;
+        loginButton.style.fontSize = `${baseSize * 1.125}px`;
+      }
+    }
+    
+    async function applyConfig(config) {
+      const cfg = Object.assign({}, defaultConfig, config || {});
+      
+      // Apply all page styles
+      applyCoverStyles(cfg);
+      applyLoginStyles(cfg);
+    }
+
+    // Login functionality
+    function initLoginPage() {
+      const usernameInput = document.getElementById("username-input");
+      const passwordInput = document.getElementById("password-input");
+      const autocompleteDropdown = document.getElementById("autocomplete-dropdown");
+      const loginForm = document.getElementById("login-form");
+      const errorMessage = document.getElementById("error-message");
+      const loginButtonText = document.getElementById("login-button-text");
+      const loginButton = document.getElementById("login-button");
+      const togglePasswordBtn = document.getElementById("toggle-password");
+      const eyeIcon = document.getElementById("eye-icon");
+      const eyeOffIcon = document.getElementById("eye-off-icon");
+      
+      let selectedUsername = "";
+      
+      // Toggle password visibility
+      if (togglePasswordBtn && passwordInput && eyeIcon && eyeOffIcon) {
+        togglePasswordBtn.addEventListener("click", function() {
+          const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+          passwordInput.setAttribute("type", type);
+          
+          if (type === "text") {
+            eyeIcon.classList.add("hidden");
+            eyeOffIcon.classList.remove("hidden");
+          } else {
+            eyeIcon.classList.remove("hidden");
+            eyeOffIcon.classList.add("hidden");
+          }
+        });
+      }
+      
+      // Autocomplete functionality
+      if (usernameInput && autocompleteDropdown) {
+        usernameInput.addEventListener("input", function(e) {
+          const query = e.target.value.toLowerCase().trim();
+          
+          if (query.length === 0) {
+            autocompleteDropdown.classList.add("hidden");
+            autocompleteDropdown.innerHTML = "";
+            return;
+          }
+          
+          // Filter users based on query
+          const matches = users.filter(user => 
+            user.name.toLowerCase().includes(query)
+          );
+          
+          if (matches.length === 0) {
+            autocompleteDropdown.classList.add("hidden");
+            autocompleteDropdown.innerHTML = "";
+            return;
+          }
+          
+          // Build dropdown
+          autocompleteDropdown.innerHTML = "";
+          matches.forEach(user => {
+            const item = document.createElement("div");
+            item.className = "px-4 py-3 cursor-pointer hover:bg-opacity-80 transition-colors border-b last:border-b-0";
+            item.textContent = user.name;
+            item.style.fontFamily = (window.elementSdk && window.elementSdk.config.font_family) || defaultConfig.font_family;
+            
+            item.addEventListener("click", function() {
+              usernameInput.value = user.name;
+              selectedUsername = user.name;
+              autocompleteDropdown.classList.add("hidden");
+              autocompleteDropdown.innerHTML = "";
+              passwordInput.focus();
+            });
+            
+            autocompleteDropdown.appendChild(item);
+          });
+          
+          autocompleteDropdown.classList.remove("hidden");
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener("click", function(e) {
+          if (!usernameInput.contains(e.target) && !autocompleteDropdown.contains(e.target)) {
+            autocompleteDropdown.classList.add("hidden");
+          }
+        });
+      }
+      
+      // Login form submission
+      if (loginForm) {
+        loginForm.addEventListener("submit", function(e) {
+          e.preventDefault();
+          
+          const username = usernameInput.value.trim();
+          const password = passwordInput.value.trim();
+          
+          // Hide previous error
+          if (errorMessage) {
+            errorMessage.classList.add("hidden");
+          }
+          
+          // Validate
+          if (!username || !password) {
+            showError("Mohon isi nama pengguna dan kata sandi");
+            return;
+          }
+          
+          // Check credentials
+          const user = users.find(u => u.name === username && u.password === password);
+          
+          if (user) {
+            // Success - show loading with spinner
+            if (loginButtonText) {
+              loginButtonText.innerHTML = '<span class="spinner"></span> Memuat...';
+            }
+            if (loginButton) {
+              loginButton.disabled = true;
+            }
+            
+            // Transition to dashboard after delay
+            setTimeout(function() {
+              const loginPage = document.getElementById("login-page");
+              const dashboardPage = document.getElementById("dashboard-page");
+              
+              if (loginPage) {
+                loginPage.classList.add("page-exit");
+                setTimeout(function() {
+                  loginPage.classList.add("hidden");
+                  loginPage.classList.remove("page-exit");
+                }, 300);
+              }
+              
+              if (dashboardPage) {
+                dashboardPage.classList.remove("hidden");
+                dashboardPage.classList.add("page-enter");
+                setTimeout(function() {
+                  dashboardPage.classList.remove("page-enter");
+                }, 400);
+              }
+              
+              // Initialize dashboard
+              initDashboard(user);
+              
+              // Reset form
+              if (loginButtonText) {
+                loginButtonText.textContent = "Masuk";
+              }
+              if (loginButton) {
+                loginButton.disabled = false;
+              }
+              usernameInput.value = "";
+              passwordInput.value = "";
+            }, 1000);
+          } else {
+            // Error - shake animation and clear password
+            if (passwordInput) {
+              passwordInput.classList.add("shake");
+              setTimeout(function() {
+                passwordInput.classList.remove("shake");
+              }, 400);
+              passwordInput.value = "";
+            }
+            showError("Nama pengguna atau kata sandi salah");
+          }
+        });
+      }
+      
+      function showError(message) {
+        if (errorMessage) {
+          errorMessage.textContent = message;
+          errorMessage.classList.remove("hidden");
+        }
+      }
+    }
+    
+    // Dashboard functionality
+    function initDashboard(user) {
+      currentUser = user;
+      
+      // Load user's jadwal from Data SDK
+      const userJadwal = allJadwalData.find(j => j.username === user.name);
+      if (userJadwal) {
+        currentUser.jadwalMengajar = {
+          namaGuru: userJadwal.username,
+          kataSandi: userJadwal.password,
+          jumlahKelas: userJadwal.jumlah_kelas,
+          kelasData: JSON.parse(userJadwal.kelas_data || '[]')
+        };
+      }
+      
+      // Update date and time
+      updateDateTime();
+      if (timeInterval) clearInterval(timeInterval);
+      timeInterval = setInterval(updateDateTime, 1000);
+      
+      // Setup logout button
+      const logoutButton = document.getElementById("logout-button");
+      if (logoutButton) {
+        logoutButton.onclick = handleLogout;
+      }
+      
+      // Setup sidebar menu
+      const menuItems = document.querySelectorAll(".sidebar-menu-item");
+      menuItems.forEach(item => {
+        item.addEventListener("click", function() {
+          const menu = this.getAttribute("data-menu");
+          handleMenuClick(menu);
+          
+          // Update active state
+          menuItems.forEach(m => m.classList.remove("active-menu"));
+          this.classList.add("active-menu");
+        });
+      });
+      
+      // Apply dashboard styles
+      applyDashboardStyles(window.elementSdk ? window.elementSdk.config : defaultConfig);
+    }
+    
+    function updateDateTime() {
+      const now = new Date();
+      
+      const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      
+      const dayName = days[now.getDay()];
+      const date = now.getDate();
+      const month = months[now.getMonth()];
+      const year = now.getFullYear();
+      
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      
+      const currentDate = document.getElementById("current-date");
+      const currentTime = document.getElementById("current-time");
+      
+      if (currentDate) {
+        currentDate.textContent = `${dayName}, ${date} ${month} ${year}`;
+      }
+      
+      if (currentTime) {
+        currentTime.textContent = `${hours}:${minutes}:${seconds} WIB`;
+      }
+    }
+    
+    function handleLogout() {
+      const logoutModal = document.getElementById("logout-modal");
+      const logoutBackdrop = document.getElementById("logout-backdrop");
+      const logoutModalContent = document.getElementById("logout-modal-content");
+      const cancelBtn = document.getElementById("cancel-logout-btn");
+      const confirmBtn = document.getElementById("confirm-logout-btn");
+      
+      if (!logoutModal) return;
+      
+      // Show modal with animation
+      logoutModal.classList.remove("hidden");
+      logoutBackdrop.classList.add("backdrop-enter");
+      logoutModalContent.classList.add("popup-enter");
+      
+      // Apply current theme colors to modal
+      const cfg = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      const modalTitle = document.getElementById("logout-modal-title");
+      const modalText = document.getElementById("logout-modal-text");
+      const modalContent = document.getElementById("logout-modal-content");
+      
+      if (modalContent) {
+        modalContent.style.borderColor = `${cfg.primary_action_color}30`;
+      }
+      
+      if (modalTitle) {
+        modalTitle.style.color = cfg.text_color;
+        modalTitle.style.fontFamily = `${cfg.font_family}, system-ui, -apple-system, sans-serif`;
+      }
+      
+      if (modalText) {
+        modalText.style.fontFamily = `${cfg.font_family}, system-ui, -apple-system, sans-serif`;
+      }
+      
+      // Cancel button handler
+      function closeModal() {
+        logoutBackdrop.classList.remove("backdrop-enter");
+        logoutBackdrop.classList.add("backdrop-exit");
+        logoutModalContent.classList.remove("popup-enter");
+        logoutModalContent.classList.add("popup-exit");
+        
+        setTimeout(function() {
+          logoutModal.classList.add("hidden");
+          logoutBackdrop.classList.remove("backdrop-exit");
+          logoutModalContent.classList.remove("popup-exit");
+        }, 200);
+      }
+      
+      if (cancelBtn) {
+        cancelBtn.onclick = closeModal;
+      }
+      
+      // Close on backdrop click
+      if (logoutBackdrop) {
+        logoutBackdrop.onclick = closeModal;
+      }
+      
+      // Confirm button handler
+      if (confirmBtn) {
+        confirmBtn.onclick = function() {
+          closeModal();
+          
+          setTimeout(function() {
+            if (timeInterval) clearInterval(timeInterval);
+            
+            const dashboardPage = document.getElementById("dashboard-page");
+            const coverPage = document.getElementById("cover-page");
+            
+            if (dashboardPage) {
+              dashboardPage.classList.add("page-exit");
+              setTimeout(function() {
+                dashboardPage.classList.add("hidden");
+                dashboardPage.classList.remove("page-exit");
+              }, 300);
+            }
+            
+            if (coverPage) {
+              coverPage.classList.remove("hidden");
+              coverPage.classList.add("page-enter");
+              setTimeout(function() {
+                coverPage.classList.remove("page-enter");
+              }, 400);
+            }
+            
+            currentUser = null;
+          }, 300);
+        };
+      }
+    }
+    
+    function handleMenuClick(menu) {
+      const contentTitle = document.getElementById("content-title");
+      const contentBody = document.getElementById("content-body");
+      
+      if (!contentTitle || !contentBody) return;
+      
+      // Add loading state
+      contentBody.innerHTML = '<div class="flex items-center gap-3"><span class="spinner" style="border-color: #0891b2; border-top-color: transparent;"></span><span>Memuat...</span></div>';
+      
+      setTimeout(function() {
+        switch(menu) {
+          case "dashboard":
+            contentTitle.textContent = "Dashboard";
+            contentBody.innerHTML = '<p class="text-lg">Selamat datang di Dashboard SPHB.</p>';
+            break;
+          case "jadwal-piket":
+            contentTitle.textContent = "Jadwal Piket";
+            contentBody.innerHTML = '<p class="text-lg">Halaman Jadwal Piket akan segera tersedia.</p>';
+            break;
+          case "jadwal-mengajar":
+            renderJadwalMengajarPage();
+            break;
+          case "jurnal-piket":
+            contentTitle.textContent = "Jurnal Piket";
+            contentBody.innerHTML = '<p class="text-lg">Halaman Jurnal Piket akan segera tersedia.</p>';
+            break;
+          case "jurnal-mengajar":
+            contentTitle.textContent = "Jurnal Mengajar";
+            contentBody.innerHTML = '<p class="text-lg">Halaman Jurnal Mengajar akan segera tersedia.</p>';
+            break;
+          case "akun":
+            renderAkunPage();
+            break;
+          case "informasi":
+            contentTitle.textContent = "Informasi Sistem";
+            contentBody.innerHTML = `
+              <div class="max-w-3xl">
+                <div class="bg-white rounded-2xl shadow-lg p-8 border-2 border-cyan-600/30">
+                  <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-cyan-600 to-green-600 rounded-2xl flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="text-2xl font-bold text-cyan-700">SPHB System</h3>
+                      <p class="text-sm text-gray-600">Sistem Penilaian Hasil Belajar</p>
+                    </div>
+                  </div>
+                  
+                  <div class="space-y-4">
+                    <div class="p-4 bg-gradient-to-r from-cyan-50 to-green-50 rounded-xl border-l-4 border-cyan-600">
+                      <p class="text-sm font-semibold text-gray-600 mb-1">Versi Aplikasi</p>
+                      <p class="text-2xl font-bold text-cyan-700">v1.0.0</p>
+                    </div>
+                    
+                    <div class="p-4 bg-gray-50 rounded-xl">
+                      <p class="text-sm font-semibold text-gray-600 mb-1">Institusi</p>
+                      <p class="text-lg font-bold text-gray-800">SMPS IT IMAM SYAFI'I BATAM</p>
+                    </div>
+                    
+                    <div class="p-4 bg-gray-50 rounded-xl">
+                      <p class="text-sm font-semibold text-gray-600 mb-1">Tanggal Rilis</p>
+                      <p class="text-lg font-bold text-gray-800">Januari 2024</p>
+                    </div>
+                    
+                    <div class="p-4 bg-gradient-to-r from-green-50 to-cyan-50 rounded-xl border-l-4 border-green-600">
+                      <p class="text-sm font-semibold text-gray-600 mb-2">Status Fitur</p>
+                      <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-gray-700">
+                          <span class="text-green-600 font-bold">✓</span>
+                          <span>Dashboard Interaktif</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-700">
+                          <span class="text-green-600 font-bold">✓</span>
+                          <span>Form Jadwal Mengajar</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-700">
+                          <span class="text-green-600 font-bold">✓</span>
+                          <span>Manajemen Akun</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-700">
+                          <span class="text-green-600 font-bold">✓</span>
+                          <span>Penyimpanan Data Permanen</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-500">
+                          <span class="text-cyan-600 font-bold">⏳</span>
+                          <span>Jadwal Piket (Segera)</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-500">
+                          <span class="text-cyan-600 font-bold">⏳</span>
+                          <span>Jurnal Piket (Segera)</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-500">
+                          <span class="text-cyan-600 font-bold">⏳</span>
+                          <span>Jurnal Mengajar (Segera)</span>
+                        </li>
+                      </ul>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-gradient-to-r from-cyan-600 to-green-600 rounded-xl text-white text-center">
+                      <p class="text-sm font-semibold mb-1">Hak Cipta © 2024</p>
+                      <p class="text-lg font-bold">SMPS IT IMAM SYAFI'I BATAM</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+          case "pengaturan":
+            contentTitle.textContent = "Pengaturan";
+            contentBody.innerHTML = '<p class="text-lg">Halaman Pengaturan akan segera tersedia.</p>';
+            break;
+          default:
+            contentTitle.textContent = "Selamat Datang";
+            contentBody.innerHTML = '<p class="text-lg">Silakan pilih menu di sidebar untuk memulai.</p>';
+        }
+      }, 500);
+    }
+    
+    // Render Jadwal Mengajar Page (continued in next part due to length)
+    function renderJadwalMengajarPage() {
+      const contentTitle = document.getElementById("content-title");
+      const contentBody = document.getElementById("content-body");
+      
+      contentTitle.textContent = "Jadwal Mengajar";
+      contentBody.innerHTML = `
+        <div class="max-w-6xl">
+          <!-- Buttons -->
+          <div class="flex gap-4 mb-6">
+            <button 
+              id="open-jadwal-modal"
+              type="button"
+              class="px-6 py-3 bg-gradient-to-r from-cyan-600 to-green-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+            >
+              ➕ Tambah Jadwal Mengajar
+            </button>
+            
+            <button 
+              id="open-kelola-data-modal"
+              type="button"
+              class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+            >
+              ⚙️ Kelola Daftar Kelas & Mapel
+            </button>
+          </div>
+          
+          <!-- Cards Container -->
+          <div id="jadwal-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards will be rendered here -->
+          </div>
+        </div>
+      `;
+      
+      // Setup handlers after a short delay
+      setTimeout(function() {
+        setupJadwalMengajarHandlers();
+        renderJadwalCards();
+      }, 100);
+    }
+    
+    // Setup Jadwal Mengajar Handlers
+    function setupJadwalMengajarHandlers() {
+      const openModalBtn = document.getElementById("open-jadwal-modal");
+      const openKelolaDataBtn = document.getElementById("open-kelola-data-modal");
+      
+      if (openModalBtn) {
+        openModalBtn.addEventListener("click", openJadwalModal);
+      }
+      
+      if (openKelolaDataBtn) {
+        openKelolaDataBtn.addEventListener("click", openKelolaDataModal);
+      }
+    }
+    
+    // Daftar kelas yang tersedia (editable)
+    let availableClasses = [
+      { group: "🟦 Kelas VII", classes: ["VII Imam Malik", "VII Imam Syafi'i", "VII Imam Ahmad", "VII Maryam", "VII Asma"] },
+      { group: "🟩 Kelas VIII", classes: ["VIII Hasan Al-Basri", "VIII Sufyan Bin Uyainah", "VIII Sufyan Ats Tsauri", "VIII Ummu Habibah", "VIII Hafshoh"] },
+      { group: "🟥 Kelas IX", classes: ["IX Said Bin Jubair", "IX Said Bin Musayyab", "IX Urwah Bin Zubair", "IX Nafisah", "IX Rumaisho", "IX Siti Hajar"] }
+    ];
+    
+    // Daftar mata pelajaran (editable)
+    let mataPelajaran = [
+      "Bahasa Indonesia",
+      "Bahasa Inggris",
+      "Matematika",
+      "IPA",
+      "IPS",
+      "PPKn",
+      "SBK",
+      "TIK",
+      "Aqidah",
+      "Akhlak",
+      "Fiqih",
+      "Qur'an Hadis",
+      "Tahfidz Al-Qur'an",
+      "Tahsin Al-Qur'an",
+      "Tarikh",
+      "Bahasa Arab",
+      "Kebudayaan Baru",
+      "Prakarya",
+      "PJOK"
+    ];
+    
+    // Render Jadwal Cards
+    function renderJadwalCards() {
+      const jadwalCardsContainer = document.getElementById("jadwal-cards-container");
+      if (!jadwalCardsContainer) return;
+      
+      if (allJadwalData.length === 0) {
+        jadwalCardsContainer.innerHTML = '<p class="text-gray-500 text-center col-span-full">Belum ada jadwal mengajar. Klik tombol "Tambah Jadwal Mengajar" untuk menambahkan.</p>';
+        return;
+      }
+      
+      jadwalCardsContainer.innerHTML = allJadwalData.map((jadwal, index) => {
+        const kelasData = JSON.parse(jadwal.kelas_data || '[]');
+        return `
+          <div class="bg-white rounded-2xl shadow-lg p-6 border-2 border-cyan-600/30 hover:shadow-xl transition-all">
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-gradient-to-br from-cyan-600 to-green-600 rounded-xl flex items-center justify-center">
+                  <span class="text-white font-bold text-lg">${index + 1}</span>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold text-gray-800">${jadwal.username}</h4>
+                  <p class="text-xs text-gray-500">${jadwal.jumlah_kelas} Kelas</p>
+                </div>
+              </div>
+              <button 
+                type="button"
+                class="delete-jadwal-btn p-2 rounded-lg hover:bg-red-100 text-red-600 transition-all"
+                data-backend-id="${jadwal.__backendId}"
+                aria-label="Hapus jadwal"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+            
+            <div class="space-y-2 max-h-60 overflow-y-auto">
+              ${kelasData.map((k, kidx) => `
+                <div class="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-bold text-gray-500">${kidx + 1}.</span>
+                    <span class="text-sm font-semibold text-gray-800">${k.nama}</span>
+                  </div>
+                  <div class="flex items-center gap-2 ml-5">
+                    <span class="text-xs text-cyan-600">📖 ${k.mapel}</span>
+                  </div>
+                  <div class="ml-5 mt-1">
+                    <a href="${k.gsheet}" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline break-all">🔗 Google Sheet</a>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      // Add delete jadwal handlers
+      const deleteButtons = document.querySelectorAll(".delete-jadwal-btn");
+      deleteButtons.forEach(btn => {
+        btn.addEventListener("click", async function() {
+          const backendId = this.dataset.backendId;
+          const jadwalToDelete = allJadwalData.find(j => j.__backendId === backendId);
+          
+          if (!jadwalToDelete) return;
+          
+          // Create inline confirmation
+          const card = this.closest('.bg-white');
+          const originalContent = card.innerHTML;
+          
+          card.innerHTML = `
+            <div class="flex flex-col items-center justify-center py-12">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-16 h-16 text-red-500 mb-4">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <p class="text-center font-bold text-gray-800 mb-6 text-lg">Hapus jadwal guru ini?</p>
+              <div class="flex gap-3">
+                <button type="button" class="confirm-delete-jadwal px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition-all shadow-lg">
+                  Ya, Hapus
+                </button>
+                <button type="button" class="cancel-delete-jadwal px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-xl transition-all">
+                  Batal
+                </button>
+              </div>
+            </div>
+          `;
+          
+          // Confirm delete
+          const confirmBtn = card.querySelector(".confirm-delete-jadwal");
+          if (confirmBtn) {
+            confirmBtn.addEventListener("click", async function() {
+              // Show loading
+              card.innerHTML = '<div class="flex items-center justify-center py-12"><span class="spinner" style="border-color: #0891b2; border-top-color: transparent; width: 32px; height: 32px;"></span></div>';
+              
+              const result = await window.dataSdk.delete(jadwalToDelete);
+              if (result.isOk) {
+                // Success - data will be updated via onDataChanged
+              } else {
+                // Error
+                card.innerHTML = originalContent;
+                showToast("❌ Gagal menghapus jadwal: " + result.error.message, "error");
+              }
+            });
+          }
+          
+          // Cancel delete
+          const cancelBtn = card.querySelector(".cancel-delete-jadwal");
+          if (cancelBtn) {
+            cancelBtn.addEventListener("click", function() {
+              card.innerHTML = originalContent;
+              
+              // Re-attach delete handler
+              const newDeleteBtn = card.querySelector(".delete-jadwal-btn");
+              if (newDeleteBtn) {
+                newDeleteBtn.addEventListener("click", function() {
+                  btn.click();
+                });
+              }
+            });
+          }
+        });
+      });
+    }
+    
+    // Open Jadwal Modal
+    function openJadwalModal() {
+      // Create modal HTML (implementation continues...)
+      const modalHTML = `
+        <div id="jadwal-modal-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+          <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white border-b-2 border-cyan-600/30 p-6 flex items-center justify-between z-10">
+              <div>
+                <h3 class="text-2xl font-bold text-cyan-700">Form Jadwal Mengajar</h3>
+                <p class="text-sm text-gray-600 mt-1">Isi data jadwal mengajar Anda</p>
+              </div>
+              <button 
+                id="close-jadwal-modal"
+                type="button"
+                class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center transition-all"
+                aria-label="Tutup modal"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            
+            <div class="p-8">
+              <form id="jadwal-mengajar-form" class="space-y-6">
+                <!-- Nama Guru -->
+                <div>
+                  <label for="nama-guru" class="block text-sm font-semibold mb-2 text-gray-700">Nama Guru</label>
+                  <input 
+                    type="text" 
+                    id="nama-guru" 
+                    placeholder="Ketik nama guru..."
+                    value="${currentUser ? currentUser.name : ''}"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-cyan-600/40 focus:border-cyan-600 focus:outline-none text-gray-700 font-medium"
+                    required
+                  />
+                </div>
+                
+                <!-- Kata Sandi -->
+                <div>
+                  <label for="kata-sandi-guru" class="block text-sm font-semibold mb-2 text-gray-700">Kata Sandi</label>
+                  <div class="relative">
+                    <input 
+                      type="password" 
+                      id="kata-sandi-guru" 
+                      placeholder="Masukkan kata sandi..."
+                      value="${currentUser ? currentUser.password : ''}"
+                      class="w-full px-4 py-3 pr-12 rounded-xl border-2 border-cyan-600/40 focus:border-cyan-600 focus:outline-none text-gray-700 font-medium"
+                      required
+                    />
+                    <button 
+                      type="button" 
+                      id="toggle-kata-sandi-guru" 
+                      class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-lg hover:bg-gray-100 transition-all"
+                      aria-label="Toggle password visibility"
+                    >
+                      <svg id="eye-icon-guru" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      <svg id="eye-off-icon-guru" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 hidden">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- Jumlah Kelas -->
+                <div>
+                  <label for="jumlah-kelas" class="block text-sm font-semibold mb-2 text-gray-700">Jumlah Kelas yang Diampu</label>
+                  <select 
+                    id="jumlah-kelas" 
+                    class="w-full px-4 py-3 rounded-xl border-2 border-cyan-600/40 focus:border-cyan-600 focus:outline-none text-gray-700 font-medium"
+                    required
+                  >
+                    <option value="">-- Pilih Jumlah Kelas --</option>
+                    ${Array.from({length: 20}, (_, i) => `<option value="${i + 1}">${i + 1} Kelas</option>`).join('')}
+                  </select>
+                </div>
+                
+                <!-- Daftar Kelas Container -->
+                <div id="kelas-container" class="hidden">
+                  <label class="block text-sm font-semibold mb-4 text-gray-700">Daftar Kelas & Mata Pelajaran</label>
+                  
+                  <!-- Tabs Navigation -->
+                  <div id="tabs-nav" class="flex gap-2 mb-4 overflow-x-auto pb-2"></div>
+                  
+                  <!-- Tabs Content -->
+                  <div id="tabs-content" class="bg-gray-50 rounded-xl p-6 border-2 border-gray-200"></div>
+                </div>
+                
+                <!-- Buttons -->
+                <div class="flex gap-4">
+                  <button 
+                    type="submit" 
+                    id="submit-jadwal-btn"
+                    class="flex-1 px-6 py-3 bg-gradient-to-r from-cyan-600 to-green-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+                  >
+                    💾 Simpan Jadwal
+                  </button>
+                  <button 
+                    type="button" 
+                    id="reset-jadwal-form"
+                    class="px-6 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all"
+                  >
+                    �� Reset
+                  </button>
+                </div>
+              </form>
+              
+              <!-- Message -->
+              <div id="jadwal-message" class="hidden mt-6 p-4 rounded-xl"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      // Add modal to body
+      const modalDiv = document.createElement("div");
+      modalDiv.innerHTML = modalHTML;
+      document.body.appendChild(modalDiv.firstElementChild);
+      
+      // Setup modal handlers
+      setupJadwalModalHandlers();
+    }
+    
+    // Setup Jadwal Modal Handlers
+    function setupJadwalModalHandlers() {
+      const modalOverlay = document.getElementById("jadwal-modal-overlay");
+      const closeBtn = document.getElementById("close-jadwal-modal");
+      const jadwalForm = document.getElementById("jadwal-mengajar-form");
+      const resetBtn = document.getElementById("reset-jadwal-form");
+      const jumlahKelasSelect = document.getElementById("jumlah-kelas");
+      const kelasContainer = document.getElementById("kelas-container");
+      const tabsNav = document.getElementById("tabs-nav");
+      const tabsContent = document.getElementById("tabs-content");
+      
+      let currentTab = 1;
+      let kelasData = [];
+      
+      // Toggle password visibility
+      const toggleKataSandiBtn = document.getElementById("toggle-kata-sandi-guru");
+      const kataSandiInput = document.getElementById("kata-sandi-guru");
+      const eyeIconGuru = document.getElementById("eye-icon-guru");
+      const eyeOffIconGuru = document.getElementById("eye-off-icon-guru");
+      
+      if (toggleKataSandiBtn && kataSandiInput && eyeIconGuru && eyeOffIconGuru) {
+        toggleKataSandiBtn.addEventListener("click", function() {
+          const type = kataSandiInput.getAttribute("type") === "password" ? "text" : "password";
+          kataSandiInput.setAttribute("type", type);
+          
+          if (type === "text") {
+            eyeIconGuru.classList.add("hidden");
+            eyeOffIconGuru.classList.remove("hidden");
+          } else {
+            eyeIconGuru.classList.remove("hidden");
+            eyeOffIconGuru.classList.add("hidden");
+          }
+        });
+      }
+      
+      // Close modal
+      function closeModal() {
+        if (modalOverlay) {
+          modalOverlay.remove();
+        }
+      }
+      
+      if (closeBtn) {
+        closeBtn.addEventListener("click", closeModal);
+      }
+      
+      if (modalOverlay) {
+        modalOverlay.addEventListener("click", function(e) {
+          if (e.target === modalOverlay) {
+            closeModal();
+          }
+        });
+      }
+      
+      // Handle jumlah kelas change
+      if (jumlahKelasSelect) {
+        jumlahKelasSelect.addEventListener("change", function() {
+          const jumlah = parseInt(this.value);
+          
+          if (jumlah > 0) {
+            kelasContainer.classList.remove("hidden");
+            generateKelasInputs(jumlah);
+          } else {
+            kelasContainer.classList.add("hidden");
+          }
+        });
+      }
+      
+      function generateKelasInputs(jumlah) {
+        kelasData = Array.from({length: jumlah}, (_, i) => ({
+          no: i + 1,
+          nama: '',
+          mapel: '',
+          gsheet: ''
+        }));
+        
+        // Generate tabs navigation
+        tabsNav.innerHTML = '';
+        for (let i = 1; i <= jumlah; i++) {
+          const tabBtn = document.createElement("button");
+          tabBtn.type = "button";
+          tabBtn.className = "px-4 py-2 rounded-lg font-semibold text-sm transition-all whitespace-nowrap";
+          tabBtn.textContent = `Kelas ${i}`;
+          tabBtn.dataset.tab = i;
+          
+          if (i === 1) {
+            tabBtn.classList.add("bg-cyan-600", "text-white");
+          } else {
+            tabBtn.classList.add("bg-gray-200", "text-gray-700", "hover:bg-gray-300");
+          }
+          
+          tabBtn.addEventListener("click", function() {
+            switchTab(parseInt(this.dataset.tab));
+          });
+          
+          tabsNav.appendChild(tabBtn);
+        }
+        
+        // Show first tab
+        currentTab = 1;
+        renderTabContent(1);
+      }
+      
+      function switchTab(tabNumber) {
+        currentTab = tabNumber;
+        
+        // Update tab buttons
+        const tabButtons = tabsNav.querySelectorAll("button");
+        tabButtons.forEach(btn => {
+          if (parseInt(btn.dataset.tab) === tabNumber) {
+            btn.className = "px-4 py-2 rounded-lg font-semibold text-sm transition-all whitespace-nowrap bg-cyan-600 text-white";
+          } else {
+            btn.className = "px-4 py-2 rounded-lg font-semibold text-sm transition-all whitespace-nowrap bg-gray-200 text-gray-700 hover:bg-gray-300";
+          }
+        });
+        
+        // Render content
+        renderTabContent(tabNumber);
+      }
+      
+      function renderTabContent(tabNumber) {
+        const index = tabNumber - 1;
+        const kelas = kelasData[index];
+        
+        let html = `
+          <div class="space-y-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 bg-gradient-to-br from-cyan-600 to-green-600 rounded-xl flex items-center justify-center">
+                <span class="text-white font-bold text-lg">${tabNumber}</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-gray-800">Kelas ${tabNumber}</h4>
+                <p class="text-xs text-gray-500">Pilih kelas dan mata pelajaran</p>
+              </div>
+            </div>
+            
+            <!-- Pilih Kelas -->
+            <div>
+              <label for="kelas-select-${tabNumber}" class="block text-sm font-semibold mb-2 text-gray-700">
+                📚 Nama Kelas
+              </label>
+              <select 
+                id="kelas-select-${tabNumber}" 
+                data-index="${index}"
+                class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-cyan-600 focus:outline-none text-gray-700 font-medium"
+                required
+              >
+                <option value="">-- Pilih Kelas --</option>
+                ${availableClasses.map(group => `
+                  <optgroup label="${group.group}">
+                    ${group.classes.map(cls => `<option value="${cls}" ${kelas.nama === cls ? 'selected' : ''}>${cls}</option>`).join('')}
+                  </optgroup>
+                `).join('')}
+              </select>
+            </div>
+            
+            <!-- Pilih Mata Pelajaran -->
+            <div>
+              <label for="mapel-select-${tabNumber}" class="block text-sm font-semibold mb-2 text-gray-700">
+                📖 Mata Pelajaran
+              </label>
+              <select 
+                id="mapel-select-${tabNumber}" 
+                data-index="${index}"
+                class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-cyan-600 focus:outline-none text-gray-700 font-medium"
+                required
+              >
+                <option value="">-- Pilih Mata Pelajaran --</option>
+                ${mataPelajaran.map(mapel => `<option value="${mapel}" ${kelas.mapel === mapel ? 'selected' : ''}>${mapel}</option>`).join('')}
+              </select>
+            </div>
+            
+            <!-- Link Google Sheet -->
+            <div>
+              <label for="gsheet-input-${tabNumber}" class="block text-sm font-semibold mb-2 text-gray-700">
+                🔗 Link Google Sheet
+              </label>
+              <input 
+                type="url" 
+                id="gsheet-input-${tabNumber}" 
+                data-index="${index}"
+                placeholder="https://docs.google.com/spreadsheets/d/..."
+                value="${kelas.gsheet || ''}"
+                class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-cyan-600 focus:outline-none text-gray-700 font-medium"
+                required
+              />
+              <p class="text-xs text-gray-500 mt-1">💡 Masukkan link Google Sheet untuk kelas ini</p>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="flex gap-3 pt-4 border-t-2 border-gray-200">
+              ${tabNumber > 1 ? `
+                <button 
+                  type="button" 
+                  id="prev-tab-btn"
+                  class="px-4 py-2 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-all"
+                >
+                  ← Sebelumnya
+                </button>
+              ` : ''}
+              ${tabNumber < kelasData.length ? `
+                <button 
+                  type="button" 
+                  id="next-tab-btn"
+                  class="ml-auto px-4 py-2 bg-cyan-600 text-white font-semibold rounded-lg hover:bg-cyan-700 transition-all"
+                >
+                  Selanjutnya →
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+        
+        tabsContent.innerHTML = html;
+        
+        // Add event listeners
+        const kelasSelect = document.getElementById(`kelas-select-${tabNumber}`);
+        const mapelSelect = document.getElementById(`mapel-select-${tabNumber}`);
+        const gsheetInput = document.getElementById(`gsheet-input-${tabNumber}`);
+        const prevBtn = document.getElementById("prev-tab-btn");
+        const nextBtn = document.getElementById("next-tab-btn");
+        
+        if (kelasSelect) {
+          kelasSelect.addEventListener("change", function() {
+            const idx = parseInt(this.dataset.index);
+            kelasData[idx].nama = this.value;
+          });
+        }
+        
+        if (mapelSelect) {
+          mapelSelect.addEventListener("change", function() {
+            const idx = parseInt(this.dataset.index);
+            kelasData[idx].mapel = this.value;
+          });
+        }
+        
+        if (gsheetInput) {
+          gsheetInput.addEventListener("input", function() {
+            const idx = parseInt(this.dataset.index);
+            kelasData[idx].gsheet = this.value.trim();
+          });
+        }
+        
+        if (prevBtn) {
+          prevBtn.addEventListener("click", function() {
+            switchTab(currentTab - 1);
+          });
+        }
+        
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function() {
+            switchTab(currentTab + 1);
+          });
+        }
+      }
+      
+      // Form submission
+      if (jadwalForm) {
+        jadwalForm.addEventListener("submit", async function(e) {
+          e.preventDefault();
+          
+          const namaGuru = document.getElementById("nama-guru").value.trim();
+          const kataSandi = document.getElementById("kata-sandi-guru").value.trim();
+          const jumlahKelas = parseInt(jumlahKelasSelect.value);
+          
+          if (!namaGuru) {
+            showMessage("error", "⚠ Nama guru harus diisi!");
+            return;
+          }
+          
+          if (!jumlahKelas || jumlahKelas < 1) {
+            showMessage("error", "⚠ Pilih jumlah kelas yang diampu!");
+            return;
+          }
+          
+          // Validate all class names are filled
+          const emptyClasses = kelasData.filter(k => !k.nama.trim());
+          if (emptyClasses.length > 0) {
+            showMessage("error", `����� Semua kelas harus dipilih! (${emptyClasses.length} kelas masih kosong)`);
+            return;
+          }
+          
+          // Validate all subjects are filled
+          const emptyMapel = kelasData.filter(k => !k.mapel.trim());
+          if (emptyMapel.length > 0) {
+            showMessage("error", `⚠ Semua mata pelajaran harus dipilih! (${emptyMapel.length} mapel masih kosong)`);
+            return;
+          }
+          
+          // Validate all Google Sheet links are filled
+          const emptyGsheet = kelasData.filter(k => !k.gsheet.trim());
+          if (emptyGsheet.length > 0) {
+            showMessage("error", `⚠ Semua link Google Sheet harus diisi! (${emptyGsheet.length} link masih kosong)`);
+            return;
+          }
+          
+          // Validate Google Sheet URL format
+          const invalidGsheet = kelasData.filter(k => {
+            const url = k.gsheet.trim();
+            return !url.includes('docs.google.com/spreadsheets');
+          });
+          if (invalidGsheet.length > 0) {
+            showMessage("error", `⚠ Format link Google Sheet tidak valid! Pastikan menggunakan link dari Google Sheets.`);
+            return;
+          }
+          
+          // Check for duplicate class-subject combinations
+          const combinations = kelasData.map(k => `${k.nama}|${k.mapel}`);
+          const duplicates = combinations.filter((item, index) => combinations.indexOf(item) !== index);
+          if (duplicates.length > 0) {
+            const dupList = [...new Set(duplicates)].map(d => {
+              const [kelas, mapel] = d.split('|');
+              return `${kelas} - ${mapel}`;
+            }).join(', ');
+            showMessage("error", `⚠ Ada kombinasi kelas dan mapel yang sama: ${dupList}`);
+            return;
+          }
+          
+          // Check if user already has jadwal
+          const existingJadwal = allJadwalData.find(j => j.username === namaGuru);
+          
+          // Show loading
+          const submitBtn = document.getElementById("submit-jadwal-btn");
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Menyimpan...';
+          }
+          
+          // Prepare data for Data SDK
+          const jadwalRecord = {
+            username: namaGuru,
+            password: kataSandi,
+            role: "teacher",
+            jumlah_kelas: jumlahKelas,
+            kelas_data: JSON.stringify(kelasData)
+          };
+          
+          let result;
+          if (existingJadwal) {
+            // Update existing
+            result = await window.dataSdk.update({
+              ...jadwalRecord,
+              __backendId: existingJadwal.__backendId
+            });
+          } else {
+            // Create new
+            result = await window.dataSdk.create(jadwalRecord);
+          }
+          
+          if (result.isOk) {
+            showMessage("success", `✓ Jadwal mengajar berhasil disimpan!`);
+            
+            // Close modal and reset form after delay
+            setTimeout(function() {
+              closeModal();
+            }, 1500);
+          } else {
+            showMessage("error", `❌ Gagal menyimpan jadwal: ${result.error.message}`);
+            
+            // Re-enable button
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '💾 Simpan Jadwal';
+            }
+          }
+        });
+      }
+      
+      // Reset button
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function() {
+          jadwalForm.reset();
+          kelasContainer.classList.add("hidden");
+          kelasData = [];
+          currentTab = 1;
+          const messageDiv = document.getElementById("jadwal-message");
+          if (messageDiv) {
+            messageDiv.classList.add("hidden");
+          }
+        });
+      }
+      
+      function showMessage(type, content) {
+        const messageDiv = document.getElementById("jadwal-message");
+        if (!messageDiv) return;
+        
+        if (type === "error") {
+          messageDiv.className = "mt-6 p-4 bg-red-100 border-2 border-red-500 rounded-xl";
+          messageDiv.innerHTML = `<p class="text-red-700 font-semibold">${content}</p>`;
+        } else {
+          messageDiv.className = "mt-6 p-4 bg-green-100 border-2 border-green-500 rounded-xl";
+          messageDiv.innerHTML = `<p class="text-green-700 font-semibold">${content}</p>`;
+        }
+        
+        messageDiv.classList.remove("hidden");
+        
+        // Auto hide after delay
+        setTimeout(function() {
+          messageDiv.classList.add("hidden");
+        }, type === "success" ? 8000 : 5000);
+      }
+    }
+    
+    // Open Kelola Data Modal
+    function openKelolaDataModal() {
+      // Implementation similar to before but simplified for space
+      showToast("⚙️ Fitur Kelola Data akan segera tersedia", "info");
+    }
+    
+    // Render Akun Page
+    function renderAkunPage() {
+      const contentTitle = document.getElementById("content-title");
+      const contentBody = document.getElementById("content-body");
+      
+      contentTitle.textContent = "Akun";
+      
+      const userJadwal = allJadwalData.find(j => j.username === currentUser.name);
+      const kelasData = userJadwal ? JSON.parse(userJadwal.kelas_data || '[]') : [];
+      
+      contentBody.innerHTML = `
+        <div class="max-w-6xl">
+          <div class="bg-white rounded-2xl shadow-lg p-8 border-2 border-cyan-600/30 mb-6">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-20 h-20 bg-gradient-to-br from-cyan-600 to-green-600 rounded-2xl flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-cyan-700">Profil Pengguna</h3>
+                <p class="text-sm text-gray-600">Informasi akun Anda</p>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 bg-gray-50 rounded-xl border-l-4 border-cyan-600">
+                <p class="text-sm font-semibold text-gray-600 mb-1">Nama Lengkap</p>
+                <p class="text-lg font-bold text-gray-800">${currentUser ? currentUser.name : '-'}</p>
+              </div>
+              
+              <div class="p-4 bg-gray-50 rounded-xl border-l-4 border-green-600">
+                <p class="text-sm font-semibold text-gray-600 mb-1">Kata Sandi</p>
+                <p class="text-lg font-bold text-gray-800">${currentUser && currentUser.password ? '•'.repeat(currentUser.password.length) : '-'}</p>
+              </div>
+              
+              <div class="p-4 bg-gray-50 rounded-xl border-l-4 border-cyan-600">
+                <p class="text-sm font-semibold text-gray-600 mb-1">Role</p>
+                <p class="text-lg font-bold text-gray-800">${currentUser && currentUser.role === 'admin' ? 'Administrator' : 'Guru'}</p>
+              </div>
+            </div>
+          </div>
+          
+          ${kelasData.length > 0 ? `
+            <div class="bg-white rounded-2xl shadow-lg p-8 border-2 border-cyan-600/30">
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <h3 class="text-2xl font-bold text-cyan-700">Jadwal Mengajar Saya</h3>
+                  <p class="text-sm text-gray-600">${kelasData.length} Kelas yang Diampu</p>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${kelasData.map((k, kidx) => `
+                  <div class="bg-gradient-to-br from-cyan-50 to-green-50 rounded-2xl p-6 border-2 border-cyan-200 hover:border-cyan-400 hover:shadow-xl transition-all group relative">
+                    <button 
+                      type="button"
+                      class="delete-akun-kelas-btn absolute top-3 right-3 opacity-0 group-hover:opacity-100 w-8 h-8 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center text-white transition-all shadow-lg"
+                      data-kelas-index="${kidx}"
+                      aria-label="Hapus kelas"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                      </svg>
+                    </button>
+                    
+                    <div class="flex items-center gap-3 mb-4">
+                      <div class="w-12 h-12 bg-gradient-to-br from-cyan-600 to-green-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <span class="text-white font-bold text-lg">${kidx + 1}</span>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <input 
+                          type="text" 
+                          value="${k.nama}" 
+                          class="akun-kelas-nama-input w-full text-base font-bold text-gray-800 bg-transparent border-b-2 border-transparent hover:border-cyan-400 focus:border-cyan-600 focus:outline-none px-1 py-1 truncate"
+                          data-kelas-index="${kidx}"
+                          title="${k.nama}"
+                        />
+                      </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                      <div class="bg-white rounded-lg p-3 border border-cyan-200">
+                        <p class="text-xs font-semibold text-gray-500 mb-1">📖 Mata Pelajaran</p>
+                        <input 
+                          type="text" 
+                          value="${k.mapel}" 
+                          class="akun-kelas-mapel-input w-full text-sm font-semibold text-cyan-700 bg-transparent border-b border-transparent hover:border-cyan-400 focus:border-cyan-600 focus:outline-none px-1 py-0.5"
+                          data-kelas-index="${kidx}"
+                        />
+                      </div>
+                      
+                      <div class="bg-white rounded-lg p-3 border border-cyan-200">
+                        <p class="text-xs font-semibold text-gray-500 mb-2">🔗 Google Sheet</p>
+                        <a href="${k.gsheet}" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:text-blue-800 hover:underline break-all line-clamp-2" title="${k.gsheet}">
+                          ${k.gsheet}
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="bg-white rounded-2xl shadow-lg p-8 border-2 border-gray-200 text-center">
+              <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10 text-gray-400">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+              <p class="text-gray-500 text-lg">Belum ada jadwal mengajar</p>
+              <p class="text-gray-400 text-sm mt-2">Silakan tambahkan jadwal mengajar di menu "Jadwal Mengajar"</p>
+            </div>
+          `}
+        </div>
+      `;
+      
+      // Setup edit and delete handlers
+      setTimeout(function() {
+        setupAkunPageHandlers(userJadwal);
+      }, 100);
+    }
+    
+    // Setup Akun Page Handlers
+    function setupAkunPageHandlers(userJadwal) {
+      if (!userJadwal) return;
+      
+      // Edit nama kelas
+      const akunKelasNamaInputs = document.querySelectorAll(".akun-kelas-nama-input");
+      akunKelasNamaInputs.forEach(input => {
+        input.addEventListener("change", async function() {
+          const kelasIdx = parseInt(this.dataset.kelasIndex);
+          const newValue = this.value.trim();
+          
+          if (!newValue) return;
+          
+          const kelasData = JSON.parse(userJadwal.kelas_data || '[]');
+          if (kelasData[kelasIdx]) {
+            kelasData[kelasIdx].nama = newValue;
+            
+            // Update in Data SDK
+            const result = await window.dataSdk.update({
+              ...userJadwal,
+              kelas_data: JSON.stringify(kelasData)
+            });
+            
+            if (result.isOk) {
+              this.style.borderColor = "#16a34a";
+              setTimeout(() => { this.style.borderColor = ""; }, 1000);
+            } else {
+              showToast("❌ Gagal menyimpan perubahan", "error");
+            }
+          }
+        });
+      });
+      
+      // Edit mapel
+      const akunKelasMapelInputs = document.querySelectorAll(".akun-kelas-mapel-input");
+      akunKelasMapelInputs.forEach(input => {
+        input.addEventListener("change", async function() {
+          const kelasIdx = parseInt(this.dataset.kelasIndex);
+          const newValue = this.value.trim();
+          
+          if (!newValue) return;
+          
+          const kelasData = JSON.parse(userJadwal.kelas_data || '[]');
+          if (kelasData[kelasIdx]) {
+            kelasData[kelasIdx].mapel = newValue;
+            
+            // Update in Data SDK
+            const result = await window.dataSdk.update({
+              ...userJadwal,
+              kelas_data: JSON.stringify(kelasData)
+            });
+            
+            if (result.isOk) {
+              this.style.borderColor = "#16a34a";
+              setTimeout(() => { this.style.borderColor = ""; }, 1000);
+            } else {
+              showToast("❌ Gagal menyimpan perubahan", "error");
+            }
+          }
+        });
+      });
+      
+      // Delete kelas
+      const deleteAkunKelasButtons = document.querySelectorAll(".delete-akun-kelas-btn");
+      deleteAkunKelasButtons.forEach(btn => {
+        btn.addEventListener("click", async function() {
+          const kelasIdx = parseInt(this.dataset.kelasIndex);
+          
+          const card = this.closest('.group');
+          const originalContent = card.innerHTML;
+          
+          card.innerHTML = `
+            <div class="flex flex-col items-center justify-center h-full py-8">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 text-red-500 mb-4">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <p class="text-center font-bold text-gray-800 mb-4">Hapus kelas ini?</p>
+              <div class="flex gap-3">
+                <button type="button" class="confirm-delete-akun-kelas px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-all">
+                  Ya, Hapus
+                </button>
+                <button type="button" class="cancel-delete-akun-kelas px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-lg transition-all">
+                  Batal
+                </button>
+              </div>
+            </div>
+          `;
+          
+          // Confirm delete
+          const confirmBtn = card.querySelector(".confirm-delete-akun-kelas");
+          if (confirmBtn) {
+            confirmBtn.addEventListener("click", async function() {
+              const kelasData = JSON.parse(userJadwal.kelas_data || '[]');
+              kelasData.splice(kelasIdx, 1);
+              
+              // Show loading
+              card.innerHTML = '<div class="flex items-center justify-center py-8"><span class="spinner" style="border-color: #0891b2; border-top-color: transparent;"></span></div>';
+              
+              // Update in Data SDK
+              const result = await window.dataSdk.update({
+                ...userJadwal,
+                jumlah_kelas: kelasData.length,
+                kelas_data: JSON.stringify(kelasData)
+              });
+              
+              if (result.isOk) {
+                // Success - data will be updated via onDataChanged
+              } else {
+                card.innerHTML = originalContent;
+                showToast("❌ Gagal menghapus kelas", "error");
+              }
+            });
+          }
+          
+          // Cancel delete
+          const cancelBtn = card.querySelector(".cancel-delete-akun-kelas");
+          if (cancelBtn) {
+            cancelBtn.addEventListener("click", function() {
+              card.innerHTML = originalContent;
+            });
+          }
+        });
+      });
+    }
+    
+    // Show Toast Message
+    function showToast(message, type = "info") {
+      const toast = document.createElement("div");
+      toast.className = "fixed top-4 right-4 z-50 px-6 py-3 rounded-xl shadow-2xl font-semibold";
+      
+      if (type === "error") {
+        toast.classList.add("bg-red-500", "text-white");
+      } else if (type === "success") {
+        toast.classList.add("bg-green-500", "text-white");
+      } else {
+        toast.classList.add("bg-blue-500", "text-white");
+      }
+      
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+    
+    function applyDashboardStyles(config) {
+      const cfg = Object.assign({}, defaultConfig, config || {});
+      const baseSize = cfg.font_size;
+      const customFont = cfg.font_family;
+      const fontStack = `${customFont}, system-ui, -apple-system, sans-serif`;
+      
+      const bgColor = cfg.background_color;
+      const surfaceColor = cfg.surface_color;
+      const textColor = cfg.text_color;
+      const primaryColor = cfg.primary_action_color;
+      const secondaryColor = cfg.secondary_action_color;
+      
+      // Dashboard page background
+      const dashboardPage = document.getElementById("dashboard-page");
+      if (dashboardPage) {
+        dashboardPage.style.background = surfaceColor;
+      }
+      
+      // Header
+      const dashboardHeader = document.getElementById("dashboard-header");
+      if (dashboardHeader) {
+        dashboardHeader.style.background = surfaceColor;
+        dashboardHeader.style.borderColor = `${primaryColor}30`;
+      }
+      
+      // Logo
+      const dashLogoCircle = document.getElementById("dash-logo-circle");
+      if (dashLogoCircle) {
+        dashLogoCircle.style.background = `linear-gradient(135deg, ${primaryColor}20, ${secondaryColor}20)`;
+        dashLogoCircle.style.borderColor = primaryColor;
+      }
+      
+      const dashLogoBookLeft = document.getElementById("dash-logo-book-left");
+      const dashLogoBookRight = document.getElementById("dash-logo-book-right");
+      const dashLogoBinding = document.getElementById("dash-logo-binding");
+      
+      if (dashLogoBookLeft) dashLogoBookLeft.setAttribute("stroke", primaryColor);
+      if (dashLogoBookRight) dashLogoBookRight.setAttribute("stroke", primaryColor);
+      if (dashLogoBinding) dashLogoBinding.setAttribute("stroke", textColor);
+      
+      // Title
+      const dashTitle = document.getElementById("dash-title");
+      const dashSchool = document.getElementById("dash-school");
+      const currentDate = document.getElementById("current-date");
+      const currentTime = document.getElementById("current-time");
+      
+      if (dashTitle) {
+        dashTitle.style.color = textColor;
+        dashTitle.style.fontFamily = fontStack;
+        dashTitle.style.fontSize = `${baseSize * 1.25}px`;
+      }
+      
+      if (dashSchool) {
+        dashSchool.style.color = secondaryColor;
+        dashSchool.style.fontFamily = fontStack;
+        dashSchool.style.fontSize = `${baseSize * 0.75}px`;
+      }
+      
+      if (currentDate) {
+        currentDate.style.color = textColor;
+        currentDate.style.fontFamily = fontStack;
+        currentDate.style.fontSize = `${baseSize * 0.875}px`;
+      }
+      
+      if (currentTime) {
+        currentTime.style.color = secondaryColor;
+        currentTime.style.fontFamily = fontStack;
+        currentTime.style.fontSize = `${baseSize * 0.75}px`;
+      }
+      
+      // Logout button
+      const logoutButton = document.getElementById("logout-button");
+      if (logoutButton) {
+        logoutButton.style.background = `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`;
+        logoutButton.style.color = surfaceColor;
+        logoutButton.style.fontFamily = fontStack;
+        logoutButton.style.fontSize = `${baseSize * 0.875}px`;
+      }
+      
+      // Sidebar
+      const dashboardSidebar = document.getElementById("dashboard-sidebar");
+      if (dashboardSidebar) {
+        dashboardSidebar.style.background = surfaceColor;
+        dashboardSidebar.style.borderColor = `${primaryColor}30`;
+      }
+      
+      // Menu items
+      const menuItems = document.querySelectorAll(".sidebar-menu-item");
+      menuItems.forEach(item => {
+        item.style.color = textColor;
+        item.style.fontFamily = fontStack;
+        item.style.fontSize = `${baseSize * 0.875}px`;
+        
+        item.addEventListener("mouseenter", function() {
+          this.style.background = `${primaryColor}15`;
+        });
+        
+        item.addEventListener("mouseleave", function() {
+          if (!this.classList.contains("active-menu")) {
+            this.style.background = "transparent";
+          }
+        });
+      });
+      
+      // Content area
+      const dashboardContent = document.getElementById("dashboard-content");
+      if (dashboardContent) {
+        dashboardContent.style.background = bgColor;
+      }
+      
+      const contentTitle = document.getElementById("content-title");
+      const contentBody = document.getElementById("content-body");
+      
+      if (contentTitle) {
+        contentTitle.style.color = textColor;
+        contentTitle.style.fontFamily = fontStack;
+        contentTitle.style.fontSize = `${baseSize * 1.875}px`;
+      }
+      
+      if (contentBody) {
+        contentBody.style.color = textColor;
+        contentBody.style.fontFamily = fontStack;
+        contentBody.style.fontSize = `${baseSize}px`;
+      }
+      
+      // Footer
+      const dashboardFooter = document.getElementById("dashboard-footer");
+      const footerText = document.getElementById("footer-text");
+      
+      if (dashboardFooter) {
+        dashboardFooter.style.background = surfaceColor;
+        dashboardFooter.style.borderColor = `${primaryColor}30`;
+      }
+      
+      if (footerText) {
+        footerText.style.color = textColor;
+        footerText.style.fontFamily = fontStack;
+        footerText.style.fontSize = `${baseSize * 0.875}px`;
+      }
+    }
+    
+    // Cover page navigation
+    function initCoverPage() {
+      const coverCtaButton = document.getElementById("cover-cta-button");
+      
+      if (coverCtaButton) {
+        coverCtaButton.addEventListener("click", function() {
+          const coverPage = document.getElementById("cover-page");
+          const loginPage = document.getElementById("login-page");
+          
+          if (coverPage) {
+            coverPage.classList.add("page-exit");
+            setTimeout(function() {
+              coverPage.classList.add("hidden");
+              coverPage.classList.remove("page-exit");
+            }, 300);
+          }
+          
+          if (loginPage) {
+            loginPage.classList.remove("hidden");
+            loginPage.classList.add("page-enter");
+            setTimeout(function() {
+              loginPage.classList.remove("page-enter");
+            }, 400);
+          }
+        });
+      }
+    }
+    
+    (async function init() {
+      applyConfig(defaultConfig);
+      initCoverPage();
+      initLoginPage();
+      applyCoverStyles(defaultConfig);
+      applyLoginStyles(defaultConfig);
+      
+      // Initialize Data SDK
+      await initDataSdk();
+      
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig: defaultConfig,
+          onConfigChange: async (config) => {
+            await applyConfig(config);
+          },
+          mapToCapabilities: (config) => {
+            return {
+              recolorables: [
+                {
+                  get: () => (window.elementSdk.config.background_color || defaultConfig.background_color),
+                  set: (value) => {
+                    window.elementSdk.setConfig({ background_color: value });
+                  }
+                },
+                {
+                  get: () => (window.elementSdk.config.surface_color || defaultConfig.surface_color),
+                  set: (value) => {
+                    window.elementSdk.setConfig({ surface_color: value });
+                  }
+                },
+                {
+                  get: () => (window.elementSdk.config.text_color || defaultConfig.text_color),
+                  set: (value) => {
+                    window.elementSdk.setConfig({ text_color: value });
+                  }
+                },
+                {
+                  get: () => (window.elementSdk.config.primary_action_color || defaultConfig.primary_action_color),
+                  set: (value) => {
+                    window.elementSdk.setConfig({ primary_action_color: value });
+                  }
+                },
+                {
+                  get: () => (window.elementSdk.config.secondary_action_color || defaultConfig.secondary_action_color),
+                  set: (value) => {
+                    window.elementSdk.setConfig({ secondary_action_color: value });
+                  }
+                }
+              ],
+              borderables: [],
+              fontEditable: {
+                get: () => (window.elementSdk.config.font_family || defaultConfig.font_family),
+                set: (value) => {
+                  window.elementSdk.setConfig({ font_family: value });
+                }
+              },
+              fontSizeable: {
+                get: () => (window.elementSdk.config.font_size || defaultConfig.font_size),
+                set: (value) => {
+                  window.elementSdk.setConfig({ font_size: value });
+                }
+              }
+            };
+          },
+          mapToEditPanelValues: (config) => {
+            const cfg = Object.assign({}, defaultConfig, config || {});
+            return new Map([
+              ["main_title", cfg.main_title],
+              ["school_name", cfg.school_name],
+              ["subtitle", cfg.subtitle],
+              ["cta_label", cfg.cta_label]
+            ]);
+          }
+        });
+      }
+    })();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a46bdcc4533cdf1',t:'MTc2NDEzMjM3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
